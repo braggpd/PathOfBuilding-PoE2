@@ -1,0 +1,47 @@
+---
+description: macOS Apple Silicon port — context and rules for work in the PathOfBuilding-PoE2 fork
+alwaysApply: true
+---
+
+# PathOfBuilding-PoE2 macOS Port
+
+This fork's macOS work lives on the `macos-port` branch. The C++ engine is in a separate repo (`braggpd/PathOfBuilding-SimpleGraphic`). This repo contributes the runtime directory structure, manifest, and auto-update changes.
+
+## What NOT to do
+- Do not modify anything under `src/` for macOS purposes — the Lua layer is already cross-platform.
+- Do not modify `runtime/` — that is the Windows runtime. Leave it untouched.
+- Do not commit binary files (`.dylib`, `.so`, executables) — they are populated by CI.
+- Do not commit to `master` — that branch stays clean for upstream rebasing.
+
+## Current task: Issue #6 — runtime-macos layout
+Full implementation spec: `docs/macos/issue-6-runtime-layout.md`
+
+### Files to create/modify for Issue #6
+
+**Create** `runtime-macos/README.md` — describes expected post-build contents
+**Create** `runtime-macos/lua/.gitkeep` — placeholder for the shared Lua scripts dir
+**Create** `docs/macos/issue-6-runtime-layout.md` — detailed spec (already exists, do not overwrite)
+**Modify** `manifest.cfg` — add `[runtime-macos]` section after `[runtime]`
+**Modify** `manifest.xml` — add `platform="darwin"` source entry
+
+### manifest.cfg addition
+```ini
+[runtime-macos]
+path = runtime-macos
+exclude-files = lua-profiler.lua,SimpleGraphic.cfg
+exclude-directories =
+```
+
+### manifest.xml addition (after the win32 Source line)
+```xml
+<Source part="runtime" platform="darwin" url="https://raw.githubusercontent.com/braggpd/PathOfBuilding-PoE2/{branch}/runtime-macos/" />
+```
+
+## Platform string
+Always use `"darwin"` — this is what `sys_main.cpp` will report and what manifest entries must match.
+
+## Cross-repo dependency
+CMakeLists.txt fixes (RUNTIME→LIBRARY, Lua module naming, transitive deps) are in `braggpd/PathOfBuilding-SimpleGraphic`. See `docs/macos/issue-6-runtime-layout.md` Part B for the exact changes needed there.
+
+## Full plan
+https://github.com/braggpd/PathOfBuilding-SimpleGraphic/blob/macos-port/MACOS_PORT.md

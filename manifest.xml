@@ -3,6 +3,7 @@
 	<Version number="0.15.0" />
 	<Source part="default" url="https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/" />
 	<Source part="runtime" platform="win32" url="https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/runtime/" />
+	<Source part="runtime" platform="darwin" url="https://raw.githubusercontent.com/braggpd/PathOfBuilding-PoE2/{branch}/runtime-macos/" />
 	<Source part="program" url="https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/src/" />
 	<Source part="tree" url="https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/{branch}/src/" />
 	<File name="changelog.txt" part="default" sha1="ddfd9559d9c3408b607a43ad59a84ac2600f608c" />
